@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PMS 2027</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0077e6">
+<link rel="icon" href="logo-192.png"><link rel="apple-touch-icon" href="logo-192.png">
+<style>
+:root{color-scheme:light;--bg:#e3f4ff;--card:#fff;--fg:#10243e;--mut:#47627f;--line:#9fd0f2;--acc:#0077e6;--ok:#05603a;--okb:#d5f7e3}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:600px;margin:auto;padding:12px 16px 32px}p{margin:4px 0}.mut{color:var(--mut);font-size:14px}
+.top{background:linear-gradient(120deg,#0077e6,#0095d0);color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:12px}.top h1{font-size:22px;line-height:1.2;margin:0}.top p{font-size:14px}
+.top button{border:0;border-radius:8px;background:#ffffff2e;color:#fff;font:600 15px system-ui,sans-serif;min-height:44px;padding:8px 14px;margin:0 0 10px;cursor:pointer}
+h2{background:#ffc400;color:#2b1700;border-radius:10px;padding:10px 12px;font-size:16px;margin:22px 0 0}
+button,.btn{font-family:inherit}.b,.btn{display:block;width:100%;min-height:50px;margin-top:10px;padding:12px;border:1.5px solid var(--acc);border-radius:10px;background:var(--acc);color:#fff;font:600 16px/1.3 system-ui,sans-serif;text-align:center;cursor:pointer}
+.b:disabled{opacity:.45;cursor:default}.b.alt,.btn.alt{background:#fff;color:var(--acc)}
+.nav{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin-top:10px;padding:12px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);font:16px/1.3 system-ui,sans-serif;text-align:left;cursor:pointer}
+.nav>span:first-child{flex:1;min-width:0}.nav b{display:block;font-size:17px}.bln .nav b{font-size:16px}.nav small{color:var(--mut);font-size:14px}.nav:disabled{opacity:.55;cursor:default}
+.tag{flex:none;border-radius:6px;padding:4px 9px;font-size:14px;font-weight:600;background:#e3f4ff;color:#0b4f9c;font-variant-numeric:tabular-nums}.tag.ok{background:var(--okb);color:var(--ok)}
+.bln{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}.bln .nav{display:block;margin:0;padding:12px 4px;text-align:center;min-height:86px}.bln .nav.kini{border-color:#ffc400;border-width:3px}.bln small{display:block}
+.it{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px;margin-top:10px}.it.ok{border-color:#58bf8b}
+.kd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.kd b{color:#0b4f9c}.it h3{font-size:17px;line-height:1.3;margin:4px 0}.it ul{margin:6px 0;padding-left:20px;font-size:15px}.it li{white-space:pre-line}
+label{display:block;margin-top:10px;font-size:14px;color:var(--mut)}
+input:not([type=file]),textarea{display:block;width:100%;min-height:46px;margin-top:3px;padding:10px;font:16px/1.35 system-ui,sans-serif;color:var(--fg);background:#fff;border:1.5px solid var(--line);border-radius:8px}textarea{field-sizing:content;min-height:76px;resize:vertical}
+:is(button,input,textarea):focus-visible,.btn:focus-within{outline:3px solid #ffc400;outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}.two>*{min-width:0}
+.btn{position:relative;overflow:hidden}.btn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:100px;cursor:pointer}
+.ft{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.ft:empty{display:none}.ft img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px}
+.k{width:100%;min-height:40px;margin-top:4px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:#b3261e;font:600 14px system-ui,sans-serif;cursor:pointer}.k.biru{color:var(--acc);min-height:46px;margin-top:10px}
+.bar{position:sticky;bottom:0;background:var(--bg);padding:6px 0 12px;margin-top:18px;border-top:1px solid var(--line)}
+#pesan{position:fixed;left:16px;right:16px;bottom:120px;z-index:9;max-width:520px;margin:auto;background:#10243e;color:#fff;border-radius:10px;padding:12px 14px}
+</style></head><body><div id="splash" style="position:fixed;inset:0;z-index:20;background:#010c28;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;color:#f2d58a;font:700 20px system-ui">
+<img src="logo-512.png" alt="Fleet I Harbour Tug" style="width:min(72vw,320px);height:auto;aspect-ratio:1">
+<div style="width:min(72vw,320px)">
+<div style="position:relative;height:40px"><svg id="kapal" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true" style="position:absolute;bottom:0;left:0">
+<path d="M3 24H61L53 36H11Z" fill="#c9323a"/><path d="M5 24H59L61 20H4Z" fill="#e8e8e8"/><path d="M18 20V11H40V20Z" fill="#fff"/><path d="M22 14h4v3h-4zm7 0h4v3h-4z" fill="#14284f"/><path d="M43 20V8h7v12z" fill="#f2b632"/><path d="M43 8h7V5h-7z" fill="#111"/><path d="M28 11V2" stroke="#fff" stroke-width="2"/></svg></div>
+<div style="height:8px;border-radius:4px;background:#ffffff26;overflow:hidden"><div id="isian" style="height:100%;width:0;background:#e8b64c"></div></div>
+<div id="persen" style="text-align:center;margin-top:10px">0%</div></div>
+<div style="font:italic 600 16px system-ui">By Reza Ma'rifat</div></div>
+<script>
+(()=>{const g=i=>document.getElementById(i);let start;try{if(sessionStorage.getItem('pms27')){g('splash').remove();return}sessionStorage.setItem('pms27','1')}catch{}
+requestAnimationFrame(function step(t){start??=t;const k=Math.min(1,(t-start)/3000),w=g('kapal').parentElement.clientWidth-64;
+g('kapal').style.transform=`translate(${k*w}px,${Math.sin(t/160)*2}px)`;g('isian').style.width=k*100+'%';g('persen').textContent=Math.floor(k*100)+'%';
+if(k<1)requestAnimationFrame(step);else setTimeout(()=>g('splash').remove(),200)})})();
+</script>
+<main id="isi"></main><div id="pesan" role="status" hidden></div>
+<script src="jszip.min.js"></script><script src="rencana.js"></script><script src="form.js"></script><script src="app.js"></script>
+</body></html>
