@@ -26,7 +26,7 @@ const angka=s=>{s=s.trim();if(/^\d{1,3}(\.\d{3})+$/.test(s))return+s.replace(/\.
 const kepala=(j,p,balik)=>`<div class="top">${balik!=null?`<button data-ke="${balik}">‹ Kembali</button>`:''}<h1>${e(j)}</h1><p>${p}</p></div>`;
 async function hKapal(){return kepala('PMS 2027','Laporan Verifikasi PMS (FM.TB.303), bisa diisi tanpa internet.')+
  `<h2>Pilih kapal</h2>${RENCANA.kapal.map(k=>`<button class="nav" data-ke="${k.id}"><span><b>${e(k.nama)}</b><small>Rencana PMS ${TH}</small></span></button>`).join('')}
- <button class="b alt" id="pasang"${pasang?'':' hidden'}>Pasang aplikasi</button><p class="mut" style="text-align:center;margin-top:28px">By Reza Ma'rifat · versi 4</p>`}
+ <button class="b alt" id="pasang"${pasang?'':' hidden'}>Pasang aplikasi</button><p class="mut" style="text-align:center;margin-top:28px">By Reza Ma'rifat · versi 5</p>`}
 async function semua(k){const m={},s=st('laporan'),[a,b]=await Promise.all([req(s.getAllKeys(rentang(k.id))),req(s.getAll(rentang(k.id)))]);a.forEach((x,i)=>m[x]=b[i]);return m}
 async function hBulan(k){const L=await semua(k),d=new Date(),kini=d.getFullYear()===TH?d.getMonth()+1:0;
  return kepala(k.nama,`Pilih bulan PMS ${TH}`,'')+`<div class="bln">${BLN.map((n,i)=>{let t=0,j=0;for(const s of k.sheet){const it=kerja(s,i+1);t+=it.length;j+=jumlah(L[kunci(k.id,i+1,s.id)],it)}

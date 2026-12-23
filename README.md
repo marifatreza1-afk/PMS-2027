@@ -18,5 +18,5 @@ Aplikasi, form.docx, dan rencana kapal ikut publik di repository. Isian dan foto
 - Foto dari Kamera diberi nama kapal, tanggal, dan jam, dan salinannya masuk folder Download. Foto Galeri tidak diubah.
 
 ## Memperbarui
-Ubah berkas, naikkan `pms27-v4` di sw.js, unggah, buka saat online, tutup, buka lagi.
+Ubah berkas, naikkan `pms27-v5` di sw.js, unggah, buka saat online, tutup, buka lagi.
 Ganti revisi form: ganti form.docx. Tambah kapal atau ubah rencana: rencana.js dibuat ulang dari file FM.TB.307C.
