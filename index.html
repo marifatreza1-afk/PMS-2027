@@ -26,6 +26,8 @@ input:not([type=file]),textarea{display:block;width:100%;min-height:46px;margin-
 .ft{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.ft:empty{display:none}.ft img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px}
 .k{width:100%;min-height:40px;margin-top:4px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:#b3261e;font:600 14px system-ui,sans-serif;cursor:pointer}.k.biru{color:var(--acc);min-height:46px;margin-top:10px}
 .bar{position:sticky;bottom:0;background:var(--bg);padding:6px 0 12px;margin-top:18px;border-top:1px solid var(--line)}
+.tt img{display:block;max-width:100%;height:110px;object-fit:contain;margin:10px auto 0}
+#pad{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:12px 16px;background:var(--bg);color:var(--fg)}#pad[open]{display:flex;flex-direction:column;gap:8px}#pad p{font-weight:600}#pad canvas{flex:1;min-height:0;width:100%;background:#fff;border:2px solid var(--acc);border-radius:12px;touch-action:none}#pad .two{grid-template-columns:repeat(3,minmax(0,1fr))}#pad .b{margin:0;padding:8px}
 #pesan{position:fixed;left:16px;right:16px;bottom:120px;z-index:9;max-width:520px;margin:auto;background:#10243e;color:#fff;border-radius:10px;padding:12px 14px}
 </style></head><body><div id="splash" style="position:fixed;inset:0;z-index:20;background:#010c28;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;color:#f2d58a;font:700 20px system-ui">
 <img src="logo-512.png" alt="Fleet I Harbour Tug" style="width:min(72vw,320px);height:auto;aspect-ratio:1">
@@ -34,7 +36,7 @@ input:not([type=file]),textarea{display:block;width:100%;min-height:46px;margin-
 <path d="M3 24H61L53 36H11Z" fill="#c9323a"/><path d="M5 24H59L61 20H4Z" fill="#e8e8e8"/><path d="M18 20V11H40V20Z" fill="#fff"/><path d="M22 14h4v3h-4zm7 0h4v3h-4z" fill="#14284f"/><path d="M43 20V8h7v12z" fill="#f2b632"/><path d="M43 8h7V5h-7z" fill="#111"/><path d="M28 11V2" stroke="#fff" stroke-width="2"/></svg></div>
 <div style="height:8px;border-radius:4px;background:#ffffff26;overflow:hidden"><div id="isian" style="height:100%;width:0;background:#e8b64c"></div></div>
 <div id="persen" style="text-align:center;margin-top:10px">0%</div></div>
-<div style="font:italic 600 16px system-ui">By Reza Ma'rifat</div></div>
+<img src="fleetone.png" alt="Developed by FleetOne" width="800" height="316" style="width:min(56vw,230px);height:auto;background:#fff;border-radius:12px;padding:6px 10px"></div>
 <script>
 (()=>{const g=i=>document.getElementById(i);let start;try{if(sessionStorage.getItem('pms27')){g('splash').remove();return}sessionStorage.setItem('pms27','1')}catch{}
 requestAnimationFrame(function step(t){start??=t;const k=Math.min(1,(t-start)/3000),w=g('kapal').parentElement.clientWidth-64;
@@ -42,5 +44,6 @@ g('kapal').style.transform=`translate(${k*w}px,${Math.sin(t/160)*2}px)`;g('isian
 if(k<1)requestAnimationFrame(step);else setTimeout(()=>g('splash').remove(),200)})})();
 </script>
 <main id="isi"></main><div id="pesan" role="status" hidden></div>
+<dialog id="pad"><p></p><div class="mut" id="padpesan" role="status"></div><canvas aria-label="Kotak tanda tangan"></canvas><div class="two"><button class="b alt" id="padbatal">Batal</button><button class="b alt" id="padulang">Ulangi</button><button class="b" id="padsimpan">Simpan</button></div></dialog>
 <script src="jszip.min.js"></script><script src="rencana.js"></script><script src="form.js"></script><script src="app.js"></script>
 </body></html>

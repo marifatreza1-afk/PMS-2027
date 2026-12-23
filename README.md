@@ -1,4 +1,4 @@
-# PMS 2027 (PWA), by Reza Ma'rifat
+# PMS 2027 (PWA), developed by FleetOne
 
 Crew mengisi Laporan Verifikasi PMS (FM.TB.303) dari HP tanpa internet. Item, kode, dan uraian diambil dari FM.TB.307C.
 Alur: kapal > bulan > sheet > isi > unduh Word FM.TB.303.
@@ -16,7 +16,8 @@ Aplikasi, form.docx, dan rencana kapal ikut publik di repository. Isian dan foto
 - ME PORT + ME STBD satu laporan, AE NO 1 + AE NO 2 satu laporan, sheet lain satu laporan per sheet.
 - R/H berikutnya = R/H pelaksanaan + interval, bisa diubah. Pekerjaan berbasis kalender terisi BULANAN, 2 BULANAN, dst.
 - Foto dari Kamera diberi nama kapal, tanggal, dan jam, dan salinannya masuk folder Download. Foto Galeri tidak diubah.
+- Tanda tangan Dibuat Oleh dan Diketahui Oleh adalah gambar, dibuat ulang di setiap laporan, dan terhapus kalau isi laporan diubah. Kolom verifikasi kantor dibiarkan kosong.
 
 ## Memperbarui
-Ubah berkas, naikkan `pms27-v5` di sw.js, unggah, buka saat online, tutup, buka lagi.
+Ubah berkas, naikkan `pms27-v6` di sw.js, unggah, buka saat online, tutup, buka lagi.
 Ganti revisi form: ganti form.docx. Tambah kapal atau ubah rencana: rencana.js dibuat ulang dari file FM.TB.307C.

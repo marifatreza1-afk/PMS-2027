@@ -1,5 +1,5 @@
 // Mengisi FM.TB.303 asli (form.docx) tanpa mengubah tata letaknya.
-// lap: {kapal, tanggal, lokasi, nomor, items:[{kode,nama,uraian[],rh,next,hasil,foto:[{foto,w,h}]}], mat:[{item,kode,jml}]}
+// lap: {kapal, tanggal, lokasi, nomor, items:[{kode,nama,uraian[],rh,next,hasil,foto:[{foto,w,h}]}], mat:[{item,kode,jml}], ttd:[dibuat,diketahui] masing-masing {foto(png),w,h,tanggal,nama,jab}}
 const W='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
 const anak=(n,t)=>[...n.children].filter(c=>c.namespaceURI===W&&c.localName===t),satu=(n,t)=>anak(n,t)[0];
 const teks=n=>[...n.getElementsByTagNameNS(W,'t')].map(t=>t.textContent).join('').replace(/\s+/g,' ').trim();
@@ -35,9 +35,9 @@ async function isiForm(bytes,lap){
  const F=anak(body,'tbl').filter(t=>/^No\.\s*Kode\s*\d+Item$/.test(teks(t))),asal=F[0].cloneNode(true),awal=F[0].previousElementSibling;
  for(let n=F[0],akhir=F[F.length-1];n;){const s=n.nextElementSibling;const z=n===akhir;n.remove();if(z)break;n=s}
  let at=awal,rels='',nf=0;
- const gambar=f=>{const rid='rIdFoto'+nf,id=2000+nf,k=Math.min(1820000/f.w,1700000/f.h),cx=Math.round(f.w*k),cy=Math.round(f.h*k);
-  zip.file(`word/media/foto${nf}.jpg`,f.foto.split(',')[1],{base64:true});rels+=`<Relationship Id="${rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/foto${nf}.jpg"/>`;nf++;
-  const x=`<w:r xmlns:w="${W}"><w:drawing><wp:inline xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${id}" name="Foto ${nf}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${id}" name="foto${nf}.jpg"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
+ const gambar=(f,lebar=1820000,tinggi=1700000)=>{const rid='rIdFoto'+nf,id=2000+nf,ext=f.foto.startsWith('data:image/png')?'png':'jpg',k=Math.min(lebar/f.w,tinggi/f.h),cx=Math.round(f.w*k),cy=Math.round(f.h*k);
+  zip.file(`word/media/foto${nf}.${ext}`,f.foto.split(',')[1],{base64:true});rels+=`<Relationship Id="${rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/foto${nf}.${ext}"/>`;nf++;
+  const x=`<w:r xmlns:w="${W}"><w:drawing><wp:inline xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${id}" name="Foto ${nf}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${id}" name="foto${nf}.${ext}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
   return doc.importNode(new DOMParser().parseFromString(x,'application/xml').documentElement,true)};
  const kecil=()=>el('p',{},el('pPr',{},el('spacing',{after:0})));
  lap.items.forEach((x,i)=>{
@@ -50,9 +50,14 @@ async function isiForm(bytes,lap){
   const kosong=c.cloneNode(true),n=Math.max(1,Math.ceil(x.foto.length/3));
   for(let r=0;r<n;r++){const tr=r?kosong.cloneNode(true):c;if(r)t.append(tr);for(let k=0;k<3;k++){const f=x.foto[r*3+k];if(f)satu(sel(tr,k),'p').append(gambar(f))}}
   at.after(t);const sp=kecil();t.after(sp);at=sp});
+ // Tanda tangan Dibuat Oleh dan Diketahui Oleh. Kolom verifikasi kantor dibiarkan kosong
+ const TT=anak(tbl(/^Dibuat Oleh/),'tr');TT.forEach((tr,i)=>{trPr(tr,'cantSplit');if(i<TT.length-1)for(const p of tr.getElementsByTagNameNS(W,'p'))satu(p,'pPr').prepend(el('keepNext'))});
+ lap.ttd.forEach((x,i)=>{if(!x)return;const p=satu(sel(TT[1],i),'p');satu(satu(p,'pPr'),'jc')?.remove();const q=satu(p,'pPr'),rp=satu(q,'rPr'),jc=el('jc',{val:'center'});rp?rp.before(jc):q.append(jc);p.append(gambar(x,1650000,780000));
+  satu(sel(TT[2],i),'p').append(run(x.tanggal));isi(sel(TT[3],i),x.nama);if(x.jab)isi(sel(TT[4],i),x.jab)});
  zip.file(path,new XMLSerializer().serializeToString(doc));
  if(nf){const rp='word/_rels/document.xml.rels',ct='[Content_Types].xml',ty=await zip.file(ct).async('string');
   zip.file(rp,(await zip.file(rp).async('string')).replace('</Relationships>',rels+'</Relationships>'));
-  if(!/Extension="jpg"/i.test(ty))zip.file(ct,ty.replace(/(<Types[^>]*>)/,'$1<Default Extension="jpg" ContentType="image/jpeg"/>'))}
+  const baru=[['jpg','jpeg'],['png','png']].filter(([x])=>!new RegExp(`Extension="${x}"`,'i').test(ty)).map(([x,m])=>`<Default Extension="${x}" ContentType="image/${m}"/>`).join('');
+  zip.file(ct,ty.replace(/(<Types[^>]*>)/,'$1'+baru))}
  for(const k in zip.files)if(zip.files[k].dir)delete zip.files[k];
  return zip.generateAsync({type:'blob',compression:'DEFLATE',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
