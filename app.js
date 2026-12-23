@@ -13,9 +13,11 @@ const simpan=()=>tulis('laporan',s=>s.put(lap,key)).catch(galat);
 let pt;function pesan(m){const p=$('#pesan');p.textContent=m;p.hidden=false;clearTimeout(pt);pt=setTimeout(()=>p.hidden=true,4000)}
 
 /* ---------- Data ---------- */
-const kapalOf=id=>RENCANA.kapal.find(k=>k.id===id),sheetOf=(k,id)=>k?.sheet.find(s=>s.id===id),kerja=(s,b)=>s.items.filter(i=>i.bulan.includes(b));
+const kapalOf=id=>RENCANA.kapal.find(k=>k.id===id),sheetOf=(k,id)=>k?.sheet.find(s=>s.id===id),kerja=(s,b)=>s.items.filter(i=>!i.lama&&i.bulan.includes(b));
 const kunci=(k,b,s)=>`${k}|${TH}-${n2(b)}|${s}`;
 const awal=x=>({rh:x.ket,next:x.ket,hasil:''}),isian=(l,x)=>({...awal(x),...l?.items[x.id]});
+// Pekerjaan yang dihapus oleh revisi rencana tetap tampil di laporan yang sudah telanjur diisi
+const terisi=x=>{const v=isian(lap,x);return!!(foto[x.id]?.length||v.hasil.trim()||v.man||v.rh.trim()!==x.ket)},daftar=(s,b)=>s.items.filter(i=>i.bulan.includes(b)&&(!i.lama||terisi(i)));
 const selesai=(l,x)=>{const v=isian(l,x);return!!(v.hasil.trim()&&v.rh.trim())};
 const jumlah=(l,it)=>it.filter(x=>selesai(l,x)).length;
 const tag=(n,t)=>`<span class="tag${n===t?' ok':''}">${n===t?'Lengkap':`${n} / ${t}`}</span>`;
@@ -26,7 +28,7 @@ const angka=s=>{s=s.trim();if(/^\d{1,3}(\.\d{3})+$/.test(s))return+s.replace(/\.
 const kepala=(j,p,balik)=>`<div class="top">${balik!=null?`<button data-ke="${balik}">‹ Kembali</button>`:''}<h1>${e(j)}</h1><p>${p}</p></div>`;
 async function hKapal(){return kepala('PMS 2027','Laporan Verifikasi PMS (FM.TB.303), bisa diisi tanpa internet.')+
  `<h2>Pilih kapal</h2>${RENCANA.kapal.map(k=>`<button class="nav" data-ke="${k.id}"><span><b>${e(k.nama)}</b><small>Rencana PMS ${TH}</small></span></button>`).join('')}
- <button class="b alt" id="pasang"${pasang?'':' hidden'}>Pasang aplikasi</button><img src="fleetone.png" alt="Developed by FleetOne" width="800" height="316" style="display:block;width:min(60vw,220px);height:auto;margin:28px auto 0;mix-blend-mode:multiply"><p class="mut" style="text-align:center">versi 6</p>`}
+ <button class="b alt" id="pasang"${pasang?'':' hidden'}>Pasang aplikasi</button><img src="fleetone.png" alt="Developed by FleetOne" width="800" height="316" style="display:block;width:min(60vw,220px);height:auto;margin:28px auto 0;mix-blend-mode:multiply"><p class="mut" style="text-align:center">versi 7</p>`}
 async function semua(k){const m={},s=st('laporan'),[a,b]=await Promise.all([req(s.getAllKeys(rentang(k.id))),req(s.getAll(rentang(k.id)))]);a.forEach((x,i)=>m[x]=b[i]);return m}
 async function hBulan(k){const L=await semua(k),d=new Date(),kini=d.getFullYear()===TH?d.getMonth()+1:0;
  return kepala(k.nama,`Pilih bulan PMS ${TH}`,'')+`<div class="bln">${BLN.map((n,i)=>{let t=0,j=0;for(const s of k.sheet){const it=kerja(s,i+1);t+=it.length;j+=jumlah(L[kunci(k.id,i+1,s.id)],it)}
@@ -34,14 +36,14 @@ async function hBulan(k){const L=await semua(k),d=new Date(),kini=d.getFullYear(
 async function hSheet(k,b){const L=await semua(k);
  return kepala(`${BLN[b-1]} ${TH}`,`${e(k.nama)}. Satu pilihan menjadi satu laporan.`,k.id)+k.sheet.map(s=>{const it=kerja(s,b);
   return`<button class="nav" data-ke="${k.id}/${b}/${s.id}"${it.length?'':' disabled'}><span><b>${e(s.nama)}</b><small>${it.length?`${it.length} pekerjaan`:'Tidak ada jadwal bulan ini'}</small></span>${it.length?tag(jumlah(L[kunci(k.id,b,s.id)],it),it.length):''}</button>`}).join('')}
-async function hIsi(k,b,s){const it=kerja(s,b);key=kunci(k.id,b,s.id);
+async function hIsi(k,b,s){key=kunci(k.id,b,s.id);
  const l=await req(st('laporan').get(key));lap=l||{tgl:'',lokasi:'',nomor:'',items:{},mat:[]};lap.ttd??={};foto={};
  const t=st('foto'),[fk,fv]=await Promise.all([req(t.getAllKeys(rentang(key))),req(t.getAll(rentang(key)))]);fk.forEach((x,i)=>{const id=x.split('|')[3];(foto[id]??=[]).push({k:x,...fv[i]})});
- const grup={};it.forEach(x=>x.grup&&(grup[x.grup]??=[]).push(x.id));
+ const it=daftar(s,b),grup={};it.forEach(x=>x.grup&&(grup[x.grup]??=[]).push(x.id));
  return kepala(s.nama,`${e(k.nama)}, ${BLN[b-1]} ${TH}`,`${k.id}/${b}`)+
  `<div class="it" style="margin-top:0"><label style="margin:0">Tanggal laporan<input type="date" id="tgl" value="${e(lap.tgl)}"></label><label>Lokasi kapal<input id="lokasi" value="${e(lap.lokasi)}" autocomplete="off"></label><label>No laporan<input id="nomor" value="${e(lap.nomor)}" autocomplete="off" autocapitalize="characters" placeholder="001/303/KODE KAPAL/E/${ROM[b-1]}/${TH}"></label></div>
  ${it.some(x=>x.bagian)?'':'<h2>Item pekerjaan</h2>'}${it.map((x,i)=>{const v=isian(lap,x),g=grup[x.grup];
-  return`${x.bagian&&x.bagian!==it[i-1]?.bagian?`<h2>${e(x.bagian)}</h2>`:''}<section class="it${selesai(lap,x)?' ok':''}" data-id="${x.id}"><div class="kd"><b>${i+1}. ${x.kode}</b><span class="tag">${x.jam?`${ribu(x.jam)} jam`:e(x.ket||'Jam kerja')}</span></div><h3>${e(x.nama)}</h3>
+  return`${x.bagian&&x.bagian!==it[i-1]?.bagian?`<h2>${e(x.bagian)}</h2>`:''}<section class="it${selesai(lap,x)?' ok':''}" data-id="${x.id}"><div class="kd"><b>${i+1}. ${x.kode}</b><span class="tag">${x.jam?`${ribu(x.jam)} jam`:e(x.ket||'Jam kerja')}</span></div><h3>${e(x.nama)}</h3>${x.lama?'<p class="mut">Sudah tidak ada di rencana revisi. Tetap tampil karena sudah diisi.</p>':''}
   ${x.uraian.length?`<ul>${x.uraian.map(u=>`<li>${e(u.replace(/^- /,''))}</li>`).join('')}</ul>`:'<p class="mut">Uraian kosong di FM.TB.307C.</p>'}
   <div class="two"><label>R/H pelaksanaan<input data-f="rh" autocomplete="off"${x.ket?'':' inputmode="numeric"'} value="${e(v.rh)}"></label><label>R/H berikutnya<input data-f="next" autocomplete="off"${x.ket?'':' inputmode="numeric"'} value="${e(v.next)}"></label></div>
   <label>Hasil pemeriksaan / pemeliharaan / perawatan<textarea data-f="hasil" rows="2">${e(v.hasil)}</textarea></label>
@@ -80,7 +82,7 @@ const rute=()=>decodeURIComponent(location.hash.slice(2)).split('/').filter(Bool
 let giliran=0;
 async function gambar(){const g=++giliran,[ki,bi,si]=rute(),k=kapalOf(ki),b=+bi>=1&&+bi<=12?+bi:0,s=sheetOf(k,si);let h;ctx=null;pad.close();
  if(k&&b&&s&&kerja(s,b).length)h=await hIsi(k,b,s);else if(k&&b)h=await hSheet(k,b);else if(k)h=await hBulan(k);else h=await hKapal();
- if(g!==giliran)return;$('#isi').innerHTML=h;scrollTo(0,0);if($('#word')){ctx={k,b,s,it:kerja(s,b)};$$('section.it').forEach(gFoto);gMat();gTtd();status()}}
+ if(g!==giliran)return;$('#isi').innerHTML=h;scrollTo(0,0);if($('#word')){ctx={k,b,s,it:daftar(s,b)};$$('section.it').forEach(gFoto);gMat();gTtd();status()}}
 const cari=id=>ctx.it.find(x=>x.id===id);
 function status(){const n=jumlah(lap,ctx.it),t=ctx.it.length,f=Object.values(foto).reduce((a,x)=>a+x.length,0);$('#stat').textContent=`${n} dari ${t} pekerjaan sudah diisi, ${f} foto${lap.tgl?'':'. Tanggal laporan belum diisi'}. Tanda tangan ${teken().length} dari 2`}
 function gFoto(sec){const id=sec.dataset.id;$('.ft',sec).innerHTML=(foto[id]||[]).map((f,i)=>`<div><img src="${f.foto}" alt="Foto ${i+1} ${e(cari(id).nama)}"><button class="k" data-hf="${f.k}">Hapus</button></div>`).join('')}

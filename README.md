@@ -19,5 +19,5 @@ Aplikasi, form.docx, dan rencana kapal ikut publik di repository. Isian dan foto
 - Tanda tangan Dibuat Oleh dan Diketahui Oleh adalah gambar, dibuat ulang di setiap laporan, dan terhapus kalau isi laporan diubah. Kolom verifikasi kantor dibiarkan kosong.
 
 ## Memperbarui
-Ubah berkas, naikkan `pms27-v6` di sw.js, unggah, buka saat online, tutup, buka lagi.
-Ganti revisi form: ganti form.docx. Tambah kapal atau ubah rencana: rencana.js dibuat ulang dari file FM.TB.307C.
+Ubah berkas, naikkan `pms27-v7` di sw.js, unggah, buka saat online, tutup, buka lagi.
+Ganti revisi form: ganti form.docx. Tambah kapal atau ubah rencana: rencana.js dibuat ulang dari file FM.TB.307C. Untuk TB.MASTER SATU, AE1931 dan AE2931 sengaja tidak dimasukkan.
